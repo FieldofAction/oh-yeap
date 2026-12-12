@@ -1,0 +1,140 @@
+{
+  "format": "foa-learning-loop-v1",
+  "visibility": "reviewed-public",
+  "publication": {
+    "revision": "e001-001",
+    "date": "2026-12-12",
+    "kind": "reviewed",
+    "description": "Public source observations, bounded technical results and a candidate application. No private notes, personal data, or commercial research."
+  },
+  "records": [
+    {
+      "id": "record-o13",
+      "view": "evidence",
+      "label": "O13",
+      "title": "Addressable blocks",
+      "state": "Public source description",
+      "description": "Blocks can contain files, links, or text. This documents a feature or selection practice; it does not establish effects on perception or user outcomes.",
+      "source": "https://help.are.na/docs/getting-started/blocks",
+      "links": [
+        "record-e001"
+      ]
+    },
+    {
+      "id": "record-o14",
+      "view": "evidence",
+      "label": "O14",
+      "title": "Material across contexts",
+      "state": "Public source description",
+      "description": "A public block can belong to multiple channels, accumulating different contexts. This documents a feature or selection practice; it does not establish effects on perception or user outcomes.",
+      "source": "https://help.are.na/docs/getting-started/blocks",
+      "links": [
+        "record-e001"
+      ]
+    },
+    {
+      "id": "record-o15",
+      "view": "evidence",
+      "label": "O15",
+      "title": "Collections and nested channels",
+      "state": "Public source description",
+      "description": "Channels collect blocks and other channels. This documents a feature or selection practice; it does not establish effects on perception or user outcomes.",
+      "source": "https://help.are.na/docs/getting-started/channels",
+      "links": [
+        "record-e001"
+      ]
+    },
+    {
+      "id": "record-o16",
+      "view": "evidence",
+      "label": "O16",
+      "title": "Different participation permissions",
+      "state": "Public source description",
+      "description": "Private, closed, and open channels distinguish who can see and who can contribute. This documents a feature or selection practice; it does not establish effects on perception or user outcomes.",
+      "source": "https://help.are.na/docs/getting-started/channels",
+      "links": [
+        "record-e001"
+      ]
+    },
+    {
+      "id": "record-o21",
+      "view": "evidence",
+      "label": "O21",
+      "title": "Reusable archival audio",
+      "state": "Public source description",
+      "description": "Selected free-to-use archival sounds are offered through exploration, remixing, and downloadable sample packs. This documents a feature or selection practice; it does not establish effects on perception or user outcomes.",
+      "source": "https://citizen-dj.labs.loc.gov/about/",
+      "links": [
+        "record-e001"
+      ]
+    },
+    {
+      "id": "record-o22",
+      "view": "evidence",
+      "label": "O22",
+      "title": "Selection and reuse criteria",
+      "state": "Public source description",
+      "description": "Underuse, cultural relevance, and permissions are explicit material-selection considerations. This documents a feature or selection practice; it does not establish effects on perception or user outcomes.",
+      "source": "https://citizen-dj.labs.loc.gov/about/",
+      "links": [
+        "record-e001"
+      ]
+    },
+    {
+      "id": "record-e001",
+      "view": "experiments",
+      "label": "E001",
+      "title": "Between: context and perception",
+      "state": "v0.2 · technical testing complete; human pilot pending",
+      "description": "Compare an unchanged anchor in three conditions: isolated, participant-selected context and the same context assigned to another participant. A common eight-second visual preview and fifteen-second trial are used in v0.2. The instrument captures responses and elapsed time. Zero human participants so far. The next step is real-clock/device checks and a consented matched-participant pilot.",
+      "links": [
+        "record-o13",
+        "record-o14",
+        "record-o15",
+        "record-o16",
+        "record-o21",
+        "record-o22",
+        "record-i005",
+        "record-i006",
+        "record-a001"
+      ]
+    },
+    {
+      "id": "record-i005",
+      "view": "intelligence",
+      "label": "I005",
+      "title": "Three-condition response capture",
+      "state": "v0.1 · synthetic browser QA, December 11, 2026",
+      "description": "The recorded Chromium/Playwright test used synthetic responses and a simulated clock. All three condition paths, response capture, JSON export and reset passed. This establishes a bounded technical capability. It does not demonstrate a change in human perception or actual screen exposure.",
+      "links": [
+        "record-e001",
+        "record-i006"
+      ]
+    },
+    {
+      "id": "record-i006",
+      "view": "intelligence",
+      "label": "I006",
+      "title": "Matched previews and timing controls",
+      "state": "v0.2 · synthetic browser QA, December 12, 2026",
+      "description": "The recorded browser QA passed all three condition paths and two invalid-session checks (missing choice and simulated hidden-page event). Timing was simulated; the instrument records elapsed time and applies a 250 ms tolerance. Real exposure, attention, preference and preview carryover remain unresolved. Reusable capability: a more controlled instrument for a future human study.",
+      "links": [
+        "record-e001",
+        "record-i005",
+        "record-a001"
+      ]
+    },
+    {
+      "id": "record-a001",
+      "view": "applications",
+      "label": "A001",
+      "title": "A relational knowledge environment",
+      "state": "Application candidate · not validated",
+      "description": "Investigate whether people who explore existing collections benefit from contextual links and choice over related material. Potential infrastructure: a navigable knowledge environment with provenance and access controls. A smallest application test would compare retrieval or interpretation in a plain collection against a context-linked collection. Utility, adoption, rights and stewardship require evidence; technical QA alone establishes none of them.",
+      "links": [
+        "record-e001",
+        "record-i006"
+      ]
+    }
+  ]
+}
