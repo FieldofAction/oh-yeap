@@ -15,6 +15,7 @@ const targets = [
   { name: 'workbench', path: '/#item/workbench', ready: '.cs-body' },
   { name: 'about', path: '/#about', ready: '.ab-h' },
   { name: 'colophon', path: '/#colophon', ready: '.co-h' },
+  { name: 'index', path: '/#index', ready: '.si-list' },
   { name: 'relational-design', path: '/#relational-design', ready: '.ph-h' },
   { name: 'materials', path: '/#materials-in-relation', ready: '.mir h1' },
   { name: 'experiment-index', path: '/experiments/index.html', ready: '.x-row' },
