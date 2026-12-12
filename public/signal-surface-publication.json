@@ -1,0 +1,60 @@
+{
+  "format": "foa-learning-loop-v1",
+  "visibility": "reviewed-public",
+  "publication": {
+    "revision": "example-001",
+    "date": "2026-12-12",
+    "kind": "illustrative",
+    "description": "Previously released illustrative lineage; no private records or actual experiment results."
+  },
+  "records": [
+    {
+      "id": "record-public-o1",
+      "view": "evidence",
+      "label": "Public source",
+      "title": "One block can appear in several contexts",
+      "state": "Source description",
+      "description": "Are.na documents blocks that can belong to multiple channels. This is evidence of an existing capability, not of its effect on perception.",
+      "source": "https://help.are.na/docs/getting-started/blocks",
+      "links": [
+        "record-public-e1"
+      ]
+    },
+    {
+      "id": "record-public-e1",
+      "view": "experiments",
+      "label": "Example experiment",
+      "title": "Context and perception",
+      "state": "Proposed; no outcomes",
+      "description": "Compare an unchanged anchor alone, beside a selected neighbor, and beside the identical assigned neighbor. Match exposure time and collect neutral responses. Choice and context are separate variables.",
+      "links": [
+        "record-public-o1",
+        "record-public-i1"
+      ]
+    },
+    {
+      "id": "record-public-i1",
+      "view": "intelligence",
+      "label": "Example learning record",
+      "title": "Separate context from the act of choosing",
+      "state": "Candidate method; untested",
+      "description": "A proposed comparative design can distinguish the effect of pairing from the act of choosing it. No participant outcome or validated design principle is claimed.",
+      "links": [
+        "record-public-e1",
+        "record-public-a1"
+      ]
+    },
+    {
+      "id": "record-public-a1",
+      "view": "applications",
+      "label": "Example application",
+      "title": "A relational knowledge environment",
+      "state": "Candidate; unvalidated",
+      "description": "Explore whether linking existing material across contexts helps people discover or interpret it. Validate utility, access rights, user needs and stewardship before implementation.",
+      "links": [
+        "record-public-i1",
+        "record-public-o1"
+      ]
+    }
+  ]
+}
