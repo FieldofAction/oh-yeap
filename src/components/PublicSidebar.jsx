@@ -21,24 +21,14 @@ const NAV = [
       ...(DEV_MODE ? [{ key: "public", label: "Exploration", filter: "Exploration" }] : []),
       { key: "public", label: "Artifacts", filter: "Artifacts" },
     ]},
-    // Spaces are standalone pages and instruments, whether React views or
-    // static full-page loads (public/*.html).
-    { group: "spaces", children: [
+    // Instruments that have run in public. Static full-page loads (public/*.html)
+    // or generated pages (public/experiments/, see EXPERIMENTS-PUBLISHING.md).
+    { group: "instruments", children: [
       { href: "/signal-surface", label: "Signal Surface" },
-      // Generated static pages (public/experiments/, built from content/experiments/*.md).
-      // A full-page load like the Atlas below, not a SPA filter — see EXPERIMENTS-PUBLISHING.md.
-      { href: "/experiments", label: "Experiments" },
-      { key: "patiobeach", label: "Patio Beach" },
-      { key: "superconscious", label: "Share Location" },
-      { key: "flowers", label: "Bloom" },
-      { key: "galaxy", label: "Galaxy" },
-      // Standalone static pages (public/*.html) — full-page loads, not React views.
       { href: "/world-cup-atlas", label: "World Cup Atlas" },
       { href: "/oz-index", label: "Oz Index" },
+      { href: "/experiments", label: "Experiments" },
     ]},
-  ]},
-  { tier: "HOTEL", items: [
-    { key: "hotelnest", label: "Nest" },
   ]},
   { tier: "CANON", items: [
     { key: "canon", label: "Relational Design" },
@@ -46,18 +36,11 @@ const NAV = [
   { tier: "WORKSHOP", external: true, items: [
     { href: STUDIO_URL, label: "Workshop", studio: true },
   ]},
+  // Everything else (standalone projects, reference, outside links) is one
+  // step away on the Index page: src/components/SiteIndex.jsx.
   { tier: "INFO", items: [
     { key: "about", label: "About" },
-    { key: "colophon", label: "Colophon" },
-  ]},
-  { tier: "REFERENCE", items: [
-    { key: "models", label: "Mental Models" },
-    { key: "patterns", label: "Pattern Language" },
-  ]},
-  { tier: "EXTERNAL", items: [
-    { href: "https://daniel-dickson.org/", label: "Archive" },
-    { href: "https://substack.com/@adickson", label: "Substack" },
-    { href: "https://linkedin.com/in/alfred-daniel-dickson-ii-5803423", label: "LinkedIn" },
+    { key: "siteindex", label: "Index" },
   ]},
 ];
 

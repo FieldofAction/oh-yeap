@@ -13,6 +13,7 @@ import PublicSidebar from "./components/PublicSidebar";
 import DevModeBar from "./components/DevModeBar";
 import About from "./components/About";
 import Colophon from "./components/Colophon";
+import SiteIndex from "./components/SiteIndex";
 import Canon from "./components/Canon";
 import MaterialsDetail from "./components/details/MaterialsDetail";
 import PatternLanguage from "./components/PatternLanguage";
@@ -45,13 +46,14 @@ const VIEW_TO_HASH = {
   flowers: "bloom",
   galaxy: "galaxy",
   resume: "resume",
+  siteindex: "index",
 };
 const HASH_TO_VIEW = Object.fromEntries(
   Object.entries(VIEW_TO_HASH).map(([view, hash]) => [hash, view])
 );
 const PUBLIC_VIEWS = new Set([
   "public", "patiobeach", "superconscious", "canon", "materials", "about",
-  "colophon", "models", "patterns", "hotelnest", "flowers", "galaxy", "resume",
+  "colophon", "models", "patterns", "hotelnest", "flowers", "galaxy", "resume", "siteindex",
 ]);
 const viewFromHash = () => {
   const hash = typeof window !== "undefined"
@@ -80,7 +82,7 @@ const pushHashForItem = (item) => {
 
 const WORK_VIEWS = new Set(["public", "superconscious", "patiobeach", "flowers", "galaxy"]);
 const CANON_VIEWS = new Set(["canon", "materials"]);
-const INFO_VIEWS = new Set(["about", "colophon"]);
+const INFO_VIEWS = new Set(["about", "colophon", "siteindex"]);
 // Work views honor a visitor-controllable light preference (daylight) over the default dark (threshold).
 const readWorkLight = () =>
   typeof window !== "undefined" && localStorage.getItem("foa-work-light") === "1";
@@ -312,6 +314,7 @@ export default function PublicApp() {
           {view === "models" && <Models content={publicContent} onOpen={openItem} fg={theme.fg} />}
           {view === "about" && <About theme={theme} />}
           {view === "colophon" && <Colophon />}
+          {view === "siteindex" && <SiteIndex navigateTo={navigateTo} />}
           {view === "canon" && <Canon />}
           {view === "materials" && <MaterialsDetail />}
           {view === "patterns" && <PatternLanguage content={publicContent} onOpen={openItem} fg={theme.fg} />}
