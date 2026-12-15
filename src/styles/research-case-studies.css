@@ -1,0 +1,242 @@
+.research-cases {
+  color: var(--fg);
+  font-family: var(--sans);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.research-cases-inner {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  padding: 6.5rem 2.5rem 7rem;
+}
+
+.research-cases h1,
+.research-cases h2,
+.research-cases h3,
+.research-cases h4 {
+  color: var(--fg);
+  font-family: var(--sans);
+  font-weight: 500;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.research-cases h1 {
+  max-width: 19ch;
+  margin-bottom: 1.75rem;
+  font-size: var(--foa-type-page, clamp(2.375rem, 1.75rem + 3.4vw, 4.25rem));
+  line-height: var(--foa-leading-title, 1.1);
+  letter-spacing: var(--foa-tracking-title, -.025em);
+}
+
+.research-cases h2 {
+  font-size: var(--foa-type-section, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+
+.research-cases h3 {
+  font-size: var(--foa-type-entry, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+.research-cases h4 {
+  margin: 1.5rem 0 .5rem;
+  font-size: var(--foa-type-subsection, 1.125rem);
+  line-height: 1.4;
+}
+
+.research-cases p,
+.research-principles dd {
+  max-width: 68ch;
+  font-size: var(--foa-type-body, 1.0625rem);
+  line-height: var(--foa-leading-reading, 1.65);
+  overflow-wrap: anywhere;
+}
+
+.research-cases p + p {
+  margin-top: 1rem;
+}
+
+.research-cases button,
+.research-cases a {
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: var(--foa-type-support, 1rem);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.research-cases button:not(.rd-back) {
+  padding: .3rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.research-cases .rd-back {
+  font-size: 1rem;
+}
+
+.research-cases :is(button, a, summary, [tabindex]):focus-visible,
+.ix-research:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 5px;
+}
+
+.research-cases :is(h2, dt) {
+  scroll-margin-top: 4.5rem;
+}
+
+.research-cases-actions,
+.research-cases-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+}
+
+.research-cases-actions {
+  margin-top: 1.75rem;
+}
+
+.research-cases-jumps {
+  margin: 1.25rem 0 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bd);
+}
+
+.research-principles,
+.research-case {
+  border-bottom: 1px solid var(--bd);
+}
+
+.research-principles {
+  border-top: 1px solid var(--bd);
+}
+
+.research-cases summary {
+  padding: 1.25rem .25rem;
+  cursor: pointer;
+  list-style-position: outside;
+  margin-left: 1.25rem;
+}
+
+.research-cases summary > :is(h2, h3) {
+  display: inline;
+}
+
+.research-cases summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+.research-principles dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  padding: .5rem 0 2rem;
+}
+
+.research-principles dt {
+  margin-bottom: .4rem;
+  font-size: var(--foa-type-subsection, 1.125rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.research-case-group {
+  margin-top: 3.5rem;
+}
+
+.research-case-group > h2 {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--bd);
+}
+
+.research-case-content {
+  max-width: 68ch;
+  padding: .5rem 0 2.5rem 1.5rem;
+}
+
+.research-case-content .research-case-credit {
+  color: var(--fm);
+  font-size: var(--foa-type-support, 1rem);
+}
+
+.research-principle-links,
+.research-case-sources {
+  display: grid;
+  gap: .5rem;
+  padding-left: 1.25rem;
+}
+
+.research-principle-links {
+  margin-top: 1rem;
+}
+
+.research-case-patterns {
+  margin-top: 4rem;
+}
+
+.research-case-patterns > h2 {
+  margin-bottom: 2rem;
+}
+
+.research-case-patterns > div + div {
+  margin-top: 2rem;
+}
+
+.research-case-patterns h3 {
+  margin-bottom: .75rem;
+}
+
+.ix-research {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.ix-research .ix-title {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 600px) {
+  .research-cases-inner {
+    padding: 6rem 1.25rem 5rem;
+  }
+
+  .research-principles dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .research-case-content {
+    padding-left: 0;
+  }
+
+  .research-cases .rd-back {
+    margin-left: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-cases,
+  .research-cases.closing {
+    animation: none;
+    scroll-behavior: auto;
+  }
+
+  .research-cases button,
+  .ix-research {
+    transition: none;
+  }
+}

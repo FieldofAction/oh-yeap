@@ -152,6 +152,13 @@ Rings: **Operational** Field→WIP→Action→Cache · **Practice** Art Practice
 - Principle: observation → evidence → proposed reading → human review → next inquiry. Every save and scan has visible feedback.
 - Agent(s): Action / Cache.
 
+### 2026-12-14 · Product and identity case studies in Practice
+- Context / signal: Daniel asked to place the Relational Design product and brand research handoff in Practice, then asked for examples from 2024–2027.
+- Decision: one shareable research collection at `#item/relational-design-case-studies`, with eight recent cases followed by the fourteen original references. Each entry separates a documented mechanism, the relational reading, a transferable move, evidence limits, and source links. Recent dates identify the release, change, or published case being examined; 2027 is still future at this review date.
+- Rejected (and why): presenting external work with an authored-project role (misattributes credit); treating visual variation as proof of participation or learning (exceeds the evidence); carrying unsupported handoff claims into public copy (breaks provenance).
+- Principle it sets: a public case-study interpretation stays connected to its evidence and credited creators. The web collection and downloadable Markdown use the same content source. Existing portfolio publication gates remain per item.
+- Agent(s): Field / Action / Grace, with separate source verification and interface review.
+
 ## 6 · Anomaly register (Anomaly Inquiry Protocol)
 
 > Anything that doesn't fit runs this before it touches §1. Disposition is one of four.

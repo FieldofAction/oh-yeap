@@ -13,6 +13,8 @@ const targets = [
   { name: 'navigation', path: '/', ready: '.sb-toggle', click: '.sb-toggle', final: '.sb-open' },
   { name: 'writing', path: '/', ready: '.ix-wr-feat-card', click: '.ix-wr-feat-card', final: '.rd-title' },
   { name: 'workbench', path: '/#item/workbench', ready: '.cs-body' },
+  { name: 'relational-case-studies', path: '/#item/relational-design-case-studies', ready: '.research-case' },
+  { name: 'relational-case-studies-open', path: '/#item/relational-design-case-studies', ready: '.research-case', open: '.research-cases details:not([open]) > summary' },
   { name: 'about', path: '/#about', ready: '.ab-h' },
   { name: 'colophon', path: '/#colophon', ready: '.co-h' },
   { name: 'index', path: '/#index', ready: '.si-list' },
