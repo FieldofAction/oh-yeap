@@ -231,25 +231,7 @@ export default function Public({ items, allItems, filter, setFilter, relFilter, 
                   </div>
                 )}
                 <div className="ix">
-                  {practice.map((item) => item.caseStudy?.kind === "research" ? (
-                    <a
-                      key={item.id}
-                      href={`#item/${encodeURIComponent(item.slug)}`}
-                      data-reveal
-                      className="ix-row ix-research"
-                      onClick={event => {
-                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                        event.preventDefault();
-                        onOpen(item);
-                      }}
-                    >
-                      <div className="ix-main">
-                        <div className="ix-title">{item.title}</div>
-                        <p className="ix-sub">{item.desc}</p>
-                      </div>
-                      {item.year && <div className="ix-year">{item.year}</div>}
-                    </a>
-                  ) : (
+                  {practice.map((item, i) => (
                     <div key={item.id} data-reveal className={`ix-row${DEV_MODE && isHidden(item) ? " is-hidden-row" : ""}`} onClick={() => onOpen(item)}>
                       <div className="ix-main">
                         <HiddenChip item={item} />

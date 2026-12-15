@@ -159,6 +159,12 @@ Rings: **Operational** Field→WIP→Action→Cache · **Practice** Art Practice
 - Principle it sets: a public case-study interpretation stays connected to its evidence and credited creators. The web collection and downloadable Markdown use the same content source. Existing portfolio publication gates remain per item.
 - Agent(s): Field / Action / Grace, with separate source verification and interface review.
 
+### 2026-12-14 · Correct the case-study destination
+- Context / signal: Daniel clarified that the requested site is `https://relational-design.org/`. PR #161 placed the collection on Field of Action after the destination was inferred incorrectly.
+- Decision: remove that collection and its Practice integration from Field of Action. The replacement belongs on relational-design.org and is prepared separately.
+- Supersedes: the destination in the preceding case-study decision. That entry remains a record of the mistaken placement; the research and credits are preserved in Git history for the transfer.
+- Principle it sets: resolve a named site's repository before changing its publishing surface.
+
 ## 6 · Anomaly register (Anomaly Inquiry Protocol)
 
 > Anything that doesn't fit runs this before it touches §1. Disposition is one of four.
