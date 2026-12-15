@@ -3,7 +3,6 @@ import { VIS } from "../../data/seed";
 import { HiddenStrip } from "../HiddenIndicators";
 import { PatternChipsDetail, AlexanderChipsDetail } from "../PatternLens";
 import VideoEmbed from "../VideoEmbed";
-import ResearchCaseStudies from "./ResearchCaseStudies";
 
 /* Catalogue — collapsible instrument index */
 function CatalogueBlock({ block, observe }) {
@@ -129,13 +128,7 @@ function IconRail({ items, active = 0 }) {
   );
 }
 
-export default function CaseStudyDetail(props) {
-  return props.item.caseStudy?.kind === "research"
-    ? <ResearchCaseStudies item={props.item} closing={props.closing} onClose={props.onClose} />
-    : <PortfolioCaseStudyDetail {...props} />;
-}
-
-function PortfolioCaseStudyDetail({ item, closing, onClose, fg, lens, patternLens }) {
+export default function CaseStudyDetail({ item, closing, onClose, fg, lens, patternLens }) {
   const heroVi = useMemo(() => VIS[Math.abs(item.title.charCodeAt(0)) % VIS.length](fg), [item.title, fg]);
   const artVi = useCallback((i) => VIS[(Math.abs(item.title.charCodeAt(0)) + i + 1) % VIS.length](fg), [item.title, fg]);
 
