@@ -4,87 +4,133 @@ import { HiddenStrip } from "../HiddenIndicators";
 import { PatternChipsDetail, AlexanderChipsDetail } from "../PatternLens";
 import VideoEmbed from "../VideoEmbed";
 
-function AudioPlayer({ src, dur, itemKey }) {
+const LISTEN_RATES = [1, 1.25, 1.5, 2, 0.75];
+const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// One narration per piece. `button` sits in the meta row; `bar` is the player
+// that stays at the foot of the page while the piece is read.
+function useListen(item) {
+  const src = item.audioSrc;
   const ref = useRef(null);
   const lastSaved = useRef(0);
-  const storageKey = `audio-pos-${itemKey}`;
+  const pending = useRef(0);
+  const storageKey = `audio-pos-${item.title}`;
+  const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [rateIdx, setRateIdx] = useState(0);
 
-  useEffect(() => {
-    const audio = ref.current;
-    if (!audio) return;
-    const saved = sessionStorage.getItem(storageKey);
-    if (saved) {
-      const pos = parseFloat(saved);
-      if (!isNaN(pos) && pos > 0) {
-        const applyPos = () => {
-          audio.currentTime = pos;
-          setProgress((pos / audio.duration) * 100);
-          setCurrent(pos);
-        };
-        if (audio.readyState >= 1) { applyPos(); }
-        else { audio.addEventListener("loadedmetadata", applyPos, { once: true }); }
-      }
-    }
-    return () => {
-      if (audio.currentTime > 0) sessionStorage.setItem(storageKey, String(audio.currentTime));
-    };
+  const save = useCallback(() => {
+    const a = ref.current;
+    if (a && a.currentTime > 0 && !a.ended) sessionStorage.setItem(storageKey, String(a.currentTime));
   }, [storageKey]);
 
-  const toggle = () => {
+  const start = useCallback(() => {
     const a = ref.current;
     if (!a) return;
-    if (playing) { a.pause(); } else { a.play(); }
-    setPlaying(!playing);
+    setOpen(true);
+    if (a.currentTime === 0) {
+      const saved = parseFloat(sessionStorage.getItem(storageKey));
+      if (saved > 0) {
+        if (a.readyState >= 1) a.currentTime = saved;
+        else pending.current = saved;
+      }
+    }
+    a.play().catch(() => {});
+  }, [storageKey]);
+
+  const toggle = useCallback(() => {
+    const a = ref.current;
+    if (!a) return;
+    if (a.paused) a.play().catch(() => {});
+    else a.pause();
+  }, []);
+
+  const close = useCallback(() => {
+    const a = ref.current;
+    if (a) a.pause();
+    save();
+    setOpen(false);
+  }, [save]);
+
+  const cycleRate = () => {
+    const next = (rateIdx + 1) % LISTEN_RATES.length;
+    setRateIdx(next);
+    if (ref.current) ref.current.playbackRate = LISTEN_RATES[next];
+  };
+
+  const onLoaded = () => {
+    const a = ref.current;
+    if (!a) return;
+    if (a.duration) setDuration(a.duration);
+    if (pending.current > 0) { a.currentTime = pending.current; pending.current = 0; }
+    a.playbackRate = LISTEN_RATES[rateIdx];
   };
 
   const onTime = () => {
     const a = ref.current;
-    if (!a || !a.duration) return;
-    setProgress((a.currentTime / a.duration) * 100);
+    if (!a) return;
     setCurrent(a.currentTime);
     const now = Date.now();
-    if (now - lastSaved.current >= 5000) {
-      lastSaved.current = now;
-      sessionStorage.setItem(storageKey, String(a.currentTime));
-    }
-  };
-
-  const onLoaded = () => {
-    if (ref.current?.duration) setDuration(ref.current.duration);
+    if (now - lastSaved.current >= 5000) { lastSaved.current = now; save(); }
   };
 
   const seek = (e) => {
     const a = ref.current;
-    if (!a || !a.duration) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const pct = (e.clientX - rect.left) / rect.width;
-    a.currentTime = pct * a.duration;
+    if (!a) return;
+    a.currentTime = Number(e.target.value);
+    setCurrent(a.currentTime);
   };
 
-  const fmt = (s) => {
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return `${m}:${String(sec).padStart(2, "0")}`;
-  };
+  // L opens the player; P or the space bar pauses and resumes it.
+  useEffect(() => {
+    if (!src) return undefined;
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === "INPUT" && t.type !== "range"))) return;
+      const k = e.key.toLowerCase();
+      const onControl = t && /^(BUTTON|A|INPUT)$/.test(t.tagName);
+      if (k === "l") { if (open) toggle(); else start(); }
+      else if (open && k === "p") toggle();
+      else if (open && k === " " && !onControl) { e.preventDefault(); toggle(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [src, open, start, toggle]);
 
-  return (
-    <div className="rd-audio-bar rd-audio-player dc dc3">
-      <audio ref={ref} src={src} preload="metadata" onTimeUpdate={onTime} onLoadedMetadata={onLoaded} onEnded={() => { setPlaying(false); sessionStorage.removeItem(storageKey); }} />
-      <button className={`rd-audio-play${playing ? " on" : ""}`} onClick={toggle}>
-        {playing ? "❚❚" : "▶"}
-      </button>
-      <div className="rd-audio-track" onClick={seek}>
-        <div className="rd-audio-progress" style={{ width: `${progress}%` }} />
-      </div>
-      <span className="rd-audio-time">
-        {currentTime > 0 ? fmt(currentTime) : "0:00"} / {duration > 0 ? fmt(duration) : dur || "—"}
-      </span>
-    </div>
+  useEffect(() => save, [save]);
+
+  if (!src) return { button: null, bar: null };
+
+  const total = duration > 0 ? fmtTime(duration) : (item.audioDur || "");
+  const button = (
+    <button type="button" className="rd-listen-open" onClick={open ? toggle : start} aria-pressed={open && playing}>
+      {open && playing ? "Pause" : "Listen"}
+    </button>
   );
+  const bar = (
+    <>
+      <audio ref={ref} src={src} preload="none" onLoadedMetadata={onLoaded} onTimeUpdate={onTime} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); sessionStorage.removeItem(storageKey); }} />
+      {open && (
+        <div className="rd-listen" role="region" aria-label={`Audio: ${item.title}`}>
+          <button type="button" className="rd-listen-btn" onClick={close} aria-label="Close player">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg>
+          </button>
+          <button type="button" className="rd-listen-btn" onClick={toggle} aria-label={playing ? "Pause" : "Play"}>
+            {playing
+              ? <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2v8M8 2v8" /></svg>
+              : <svg viewBox="0 0 12 12" aria-hidden="true"><path className="fill" d="M3 1.5l7 4.5-7 4.5z" /></svg>}
+          </button>
+          <input className="rd-listen-seek" type="range" min="0" max={Math.max(1, Math.floor(duration))} step="1" value={Math.floor(current)} onChange={seek} aria-label="Position" style={{ "--p": `${duration ? (current / duration) * 100 : 0}%` }} />
+          <span className="rd-listen-time">{fmtTime(current)}{total ? ` / ${total}` : ""}</span>
+          <button type="button" className="rd-listen-rate" onClick={cycleRate} aria-label={`Playback speed ${LISTEN_RATES[rateIdx]} times`}>{LISTEN_RATES[rateIdx]}×</button>
+        </div>
+      )}
+    </>
+  );
+  return { button, bar };
 }
 
 export default function WritingDetail({ item, allItems, closing, onClose, onRelation, onOpen, fg, lens, patternLens }) {
@@ -113,6 +159,7 @@ export default function WritingDetail({ item, allItems, closing, onClose, onRela
   }, [item.title, fg]);
 
   const isMemo = item.writeType === "memo";
+  const listen = useListen(item);
   const fn = !isMemo ? " fn" : "";
 
   const [copiedText, setCopiedText] = useState(false);
@@ -146,9 +193,10 @@ export default function WritingDetail({ item, allItems, closing, onClose, onRela
           {isMemo && item.memoNum && <span>Memo {item.memoNum}</span>}
           {isMemo && item.memoNum && item.readMin && <div className="rd-meta-sep" />}
           {item.readMin && <span>{item.readMin} min read</span>}
+          {listen.button && (item.readMin || (isMemo && item.memoNum)) && <div className="rd-meta-sep" />}
+          {listen.button}
         </div>
         <p className={`rd-desc${fn} dc dc3`}>{item.desc}</p>
-        {item.audioSrc && <AudioPlayer src={item.audioSrc} dur={item.audioDur} itemKey={item.title} />}
         {!item.audioSrc && item.audioDur && item.substackUrl && (
           <a href={item.substackUrl} target="_blank" rel="noopener noreferrer" className="rd-audio-bar dc dc3" style={{textDecoration:"none",color:"inherit",cursor:"pointer"}}>
             <div className="rd-audio-dot" />
@@ -282,6 +330,7 @@ export default function WritingDetail({ item, allItems, closing, onClose, onRela
           ) : <div />}
         </div>
       </div>
+      {listen.bar}
     </div>
   );
 }
