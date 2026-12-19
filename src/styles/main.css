@@ -365,8 +365,8 @@ a.hero-dash-cell--link:hover .hero-dash-val{
 /* Inline audio player */
 .rd-listen-open{font:inherit;color:var(--fm);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .rd-listen-open:hover{color:var(--fg)}
-.rd-listen{position:sticky;bottom:16px;z-index:161;display:flex;align-items:center;gap:6px;width:min(520px,calc(100% - 32px));margin:24px auto 16px;padding:6px 8px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bd);font-family:var(--sans);font-size:13px;color:var(--fm)}
-@media(max-width:768px){.rd-listen{bottom:68px}}
+.rd-listen{position:sticky;bottom:68px;z-index:161;display:flex;align-items:center;gap:6px;width:min(320px,calc(100% - 32px));margin:24px 24px 16px auto;padding:6px 8px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bd);font-family:var(--sans);font-size:13px;color:var(--fm)}
+@media(max-width:768px){.rd-listen{margin-right:16px}}
 .rd-listen-btn{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--fm);cursor:pointer}
 .rd-listen-btn:hover{color:var(--fg)}
 .rd-listen-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
